@@ -1,41 +1,508 @@
- <!DOCTYPE html>
+
+<!DOCTYPE html>
 <html lang="nl">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>City Animals Safari-test</title>
+  <title>City Animals Adventskalender 2026</title>
+
   <style>
-    body {
-      background: #174D36;
-      color: white;
-      font-family: Arial, sans-serif;
-      text-align: center;
-      padding: 40px 20px;
+    * {
+      box-sizing: border-box;
     }
-    a {
+
+    body {
+      margin: 0;
+      padding: 15px;
+      background: #123d2b;
+      font-family: Arial, sans-serif;
+      color: white;
+      text-align: center;
+    }
+
+    .container {
+      max-width: min(1200px, 105vh);
+      margin: auto;
+    }
+
+    .kalender {
+      position: relative;
+      width: 100%;
+      margin: auto;
+    }
+
+    .kalender img {
       display: block;
-      background: #E8C778;
-      color: #174D36;
-      padding: 20px;
+      width: 100%;
+      height: auto;
       border-radius: 12px;
-      text-decoration: none;
-      font-weight: bold;
+    }
+
+    .deurtje {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 6%;
+      height: 7%;
+      background: transparent;
+      border: 2px solid transparent;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: 0.3s;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .deurtje:hover,
+    .deurtje:focus-visible {
+      border-color: #ffe4a0;
+      background: rgba(255, 215, 100, 0.2);
+      outline: none;
+    }
+
+    .vandaag {
+      border-color: #ffe4a0;
+      animation: gloed 1.8s infinite alternate;
+    }
+
+    @keyframes gloed {
+      from {
+        box-shadow: 0 0 5px #ffd36b;
+      }
+      to {
+        box-shadow: 0 0 22px 5px #ffd36b;
+      }
+    }
+
+    .vip {
+      display: inline-block;
       margin: 20px auto;
-      max-width: 350px;
+      padding: 16px 25px;
+      background: #e8c778;
+      color: #123d2b;
+      font-weight: bold;
+      text-decoration: none;
+      border-radius: 10px;
+    }
+
+    .popup {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.8);
+      padding: 15px;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .popup-inhoud {
+      position: relative;
+      background: #fffaf0;
+      color: #174d36;
+      padding: 25px;
+      border: 3px solid #d6b66c;
+      border-radius: 18px;
+      width: 100%;
+      max-width: 550px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 0 30px #0005;
+    }
+
+    .sluiten {
+      position: absolute;
+      right: 10px;
+      top: 8px;
+      font-size: 30px;
+      border: none;
+      background: transparent;
+      cursor: pointer;
+      color: #174d36;
+    }
+
+    .aanbieding-foto {
+      width: 100%;
+      border-radius: 10px;
+      margin-top: 15px;
+    }
+
+    .status {
+      display: inline-block;
+      padding: 8px 18px;
+      border-radius: 6px;
+      font-weight: bold;
+      color: white;
+    }
+
+    .actief {
+      background: #174d36;
+    }
+
+    .verlopen {
+      background: #a52c2c;
+    }
+
+    .gesloten {
+      background: #826a35;
+    }
+
+    #aanbieding {
+      white-space: pre-line;
+      font-size: 22px;
+      font-weight: bold;
+    }
+
+    #melding {
+      line-height: 1.5;
+    }
+
+    footer {
+      font-size: 13px;
+      opacity: 0.8;
+      padding: 15px;
+    }
+
+    @media (max-width: 600px) {
+      body {
+        padding: 5px;
+      }
+
+      .popup-inhoud {
+        padding: 20px;
+      }
+
+      #aanbieding {
+        font-size: 19px;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .vandaag {
+        animation: none;
+      }
     }
   </style>
 </head>
+
 <body>
-  <h1>🎄 City Animals</h1>
-  <h2>Adventskalender 2026</h2>
-  <p>Safari browsertest</p>
 
-  <a href="x-safari-https://script.google.com/macros/s/AKfycbzGrq4k4_ez_qAFFFyHKDlaY2o0C0txiId1fGQbDknBjKUXswJMbV6ZCk3bK55DzrDZ/exec">
-    Open adventskalender in Safari
+<div class="container">
+
+  <div class="kalender" id="kalender">
+    <img
+      src="kalender.jpg"
+      fetchpriority="high"
+      alt="City Animals Adventskalender 2026">
+  </div>
+
+  <p id="kalenderMelding"></p>
+
+  <a
+    class="vip"
+    href="https://docs.google.com/forms/d/e/1FAIpQLSdWIn4ZIpEXDcqQy7z3RmMzMutefEWTtP3olg2DSaSZN4ErdQ/viewform"
+    target="_blank"
+    rel="noopener noreferrer">
+    🎁 Word GRATIS advents-VIP!
   </a>
 
-  <a href="https://script.google.com/macros/s/AKfycbzGrq4k4_ez_qAFFFyHKDlaY2o0C0txiId1fGQbDknBjKUXswJMbV6ZCk3bK55DzrDZ/exec">
-    Open adventskalender normaal
-  </a>
+  <p>
+    Ontvang iedere avond alvast de aanbieding
+    van morgen en verdien jouw gouden kerstjoker!
+  </p>
+
+  <footer>
+    City Animals – Adventskalender 2026<br>
+    Alle aanbiedingen gelden uitsluitend
+    in onze fysieke winkel.
+  </footer>
+
+</div>
+
+<div class="popup" id="popup">
+
+  <div class="popup-inhoud"
+       role="dialog"
+       aria-modal="true"
+       aria-labelledby="datum">
+
+    <button class="sluiten"
+            aria-label="Sluiten"
+            onclick="sluitPopup()">
+      ×
+    </button>
+
+    <div id="status" class="status"></div>
+
+    <h1 id="datum"></h1>
+
+    <h2 id="categorie"></h2>
+
+    <p id="aanbieding"></p>
+
+    <img id="actieFoto"
+         class="aanbieding-foto"
+         alt="Dagaanbieding"
+         style="display:none">
+
+    <p id="melding"></p>
+
+  </div>
+
+</div>
+
+<script>
+
+  let vandaag = 0;
+  let aanvraag = 0;
+
+  const posities = [
+    [1,  15.6, 13.6],
+    [2,  25.9, 17.4],
+    [3,  74.4, 14.1],
+    [4,  82.7, 19.4],
+    [5,   9.2, 30.6],
+    [6,  26.4, 40.1],
+    [7,  40.6, 33.9],
+    [8,  57.6, 34.8],
+    [9,  70.7, 31.3],
+    [10, 88.4, 34.8],
+    [11,  5.2, 58.2],
+    [12, 33.0, 58.1],
+    [13, 46.3, 50.4],
+    [14, 69.2, 57.9],
+    [15, 86.6, 52.2],
+    [16, 11.6, 68.7],
+    [17, 26.0, 69.5],
+    [18, 37.5, 69.5],
+    [19, 49.4, 69.5],
+    [20, 62.3, 69.5],
+    [21, 89.4, 69.3],
+    [22, 19.4, 84.9],
+    [23, 49.0, 85.2],
+    [24, 80.4, 84.7]
+  ];
+
+  function bepaalVandaag() {
+
+    const delen = new Intl.DateTimeFormat(
+      'nl-NL',
+      {
+        timeZone: 'Europe/Amsterdam',
+        year: 'numeric',
+        month: '2-digit',
+        day: '2-digit'
+      }
+    ).formatToParts(new Date());
+
+    const jaar = delen.find(d => d.type === 'year').value;
+    const maand = delen.find(d => d.type === 'month').value;
+    const dag = delen.find(d => d.type === 'day').value;
+
+    const datum = Number(jaar + maand + dag);
+
+    if (datum < 20261201) return 0;
+    if (datum > 20261224) return 25;
+
+    return Number(dag);
+
+  }
+
+  function vernieuwKalender() {
+
+    vandaag = bepaalVandaag();
+
+    document.querySelectorAll('.deurtje').forEach(knop => {
+      knop.classList.toggle(
+        'vandaag',
+        Number(knop.dataset.dag) === vandaag
+      );
+    });
+
+    const melding = document.getElementById('kalenderMelding');
+
+    if (vandaag >= 1 && vandaag <= 24) {
+
+      melding.textContent =
+        '🎄 Open vandaag deurtje ' + vandaag + '!';
+
+    } else if (vandaag === 0) {
+
+      melding.textContent =
+        'Vanaf 1 december iedere dag een verrassing!';
+
+    } else {
+
+      melding.textContent =
+        'Bedankt voor jullie adventsplezier!';
+
+    }
+
+  }
+
+  function maakDeurtjes() {
+
+    const kalender = document.getElementById('kalender');
+
+    posities.forEach(([dag, x, y]) => {
+
+      const knop = document.createElement('button');
+
+      knop.className = 'deurtje';
+      knop.style.left = x + '%';
+      knop.style.top = y + '%';
+      knop.dataset.dag = dag;
+
+      knop.title = dag + ' december';
+      knop.setAttribute('aria-label', dag + ' december');
+
+      knop.onclick = () => openDeurtje(dag);
+
+      kalender.appendChild(knop);
+
+    });
+
+    vernieuwKalender();
+
+  }
+
+  function openDeurtje(dag) {
+
+    vernieuwKalender();
+
+    const nummer = ++aanvraag;
+
+    const status = document.getElementById('status');
+    const melding = document.getElementById('melding');
+    const foto = document.getElementById('actieFoto');
+
+    document.getElementById('popup').style.display = 'flex';
+
+    document.getElementById('datum').textContent =
+      dag + ' december';
+
+    document.getElementById('categorie').textContent = '';
+    document.getElementById('aanbieding').textContent = '';
+
+    foto.onload = null;
+    foto.onerror = null;
+    foto.style.display = 'none';
+    foto.removeAttribute('src');
+
+    if (dag > vandaag) {
+
+      status.textContent = '🔒 Nog gesloten';
+      status.className = 'status gesloten';
+
+      melding.textContent =
+        'Nog even geduld! Dit deurtje gaat open op ' +
+        dag + ' december.';
+
+      return;
+
+    }
+
+    status.textContent = '🎁';
+    status.className = 'status actief';
+    melding.textContent = 'Even geduld...';
+
+    const bestandsnaam = String(dag).padStart(2, '0');
+
+    const extensies = ['jpg', 'png', 'jpeg', 'webp'];
+
+    function probeerAfbeelding(index) {
+
+      if (nummer !== aanvraag) return;
+
+      if (index >= extensies.length) {
+
+        status.textContent = 'Nog niet beschikbaar';
+        status.className = 'status gesloten';
+
+        melding.textContent =
+          'Deze aanbieding is nog niet beschikbaar. ' +
+          'Probeer het later opnieuw.';
+
+        return;
+
+      }
+
+      foto.onload = function() {
+
+        if (nummer !== aanvraag) return;
+
+        vandaag = bepaalVandaag();
+
+        foto.style.display = 'block';
+
+        if (dag === vandaag) {
+
+          status.textContent = '🎉 VANDAAG!';
+          status.className = 'status actief';
+
+          melding.textContent =
+            'Alleen vandaag geldig in onze fysieke winkel.';
+
+        } else {
+
+          status.textContent = 'VERLOPEN';
+          status.className = 'status verlopen';
+
+          melding.textContent =
+            'Deze dagaanbieding is verlopen. ' +
+            'Heb jij een kerstjoker? Vraag in de winkel ' +
+            'naar de mogelijkheden!';
+
+        }
+
+      };
+
+      foto.onerror = function() {
+
+        if (nummer !== aanvraag) return;
+
+        probeerAfbeelding(index + 1);
+
+      };
+
+      foto.src = bestandsnaam + '.' + extensies[index];
+
+    }
+
+    probeerAfbeelding(0);
+
+  }
+
+  function sluitPopup() {
+
+    aanvraag++;
+
+    document.getElementById('popup').style.display = 'none';
+
+  }
+
+  document.getElementById('popup')
+    .addEventListener('click', function(event) {
+
+      if (event.target === this) {
+        sluitPopup();
+      }
+
+    });
+
+  document.addEventListener('keydown', function(event) {
+
+    if (event.key === 'Escape') {
+      sluitPopup();
+    }
+
+  });
+
+  maakDeurtjes();
+
+  setInterval(vernieuwKalender, 30000);
+
+  window.addEventListener('focus', vernieuwKalender);
+
+</script>
+
 </body>
 </html>
